@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>NUTRI NUTS | PREMIUM SELECTION</title>
+<style>
+:root{--accent:#d4a373;--walnut:#6b3e26;--cream:#271700;--danger:#e74c3c;--success:#27ae60}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:var(--cream);min-height:100vh}
+nav{background:var(--accent);padding:1rem;display:flex;justify-content:space-around;align-items:center;position:sticky;top:0;z-index:1000}
+.logo{color:#fff;font-weight:800;letter-spacing:4px}
+nav ul{display:flex;list-style:none;gap:20px}
+nav ul li a{color:#fff;cursor:pointer;text-decoration:none;font-weight:500}
+.page{display:none;padding:40px 20px;animation:fadeIn .4s ease}
+.page.active{display:block}
+#feedback-page.active{display:flex;justify-content:center;align-items:center;min-height:80vh}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+#home-page{background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.3)),url('https://png.pngtree.com/background/20250121/original/pngtree-mixed-nuts-on-a-black-background-the-concept-of-healthy-eating-picture-image_15711434.jpg') center/cover;color:#fff;text-align:center;height:90vh;display:none;flex-direction:column;justify-content:center}
+#home-page.active{display:flex}
+#home-page h1{font-size:4rem;color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:25px;max-width:1200px;margin:30px auto}
+.card{background:#fff;border-radius:15px;overflow:hidden;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,.05);padding-bottom:15px}
+.card img{width:100%;height:180px;object-fit:cover}
+.details-wrapper{display:flex;flex-wrap:wrap;max-width:900px;margin:auto;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.1)}
+.details-img{flex:1;min-width:350px;height:450px;object-fit:cover}
+.details-content{flex:1;padding:40px}
+.benefit-tag{display:inline-block;background:#e8f5e9;color:#2e7d32;padding:4px 10px;border-radius:4px;font-size:.8rem;margin:0 5px 10px 0;font-weight:bold}
+.cart-container{max-width:680px;margin:auto;background:#fff;padding:30px;border-radius:15px;box-shadow:0 5px 15px rgba(0,0,0,.05)}
+.cart-item{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid #eee}
+.remove-btn{color:var(--danger);cursor:pointer;border:none;background:none;font-weight:bold;font-size:.8rem}
+.checkout-section{margin-top:20px;padding-top:20px;border-top:2px dashed #ddd}
+.shipping-info{background:#f9f9f9;padding:15px;border-radius:8px;margin-bottom:15px}
+.payment-label{font-weight:700;font-size:1rem;margin:15px 0 10px;display:block;color:#333}
+.payment-methods-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.pay-card{border:2px solid #e0e0e0;border-radius:12px;padding:14px 8px;text-align:center;cursor:pointer;transition:all .25s ease;background:#fafafa;user-select:none}
+.pay-card:hover{border-color:var(--accent);background:#fff8f0}
+.pay-card.selected{border-color:var(--walnut);background:linear-gradient(135deg,#fff8f0,#ffe8cc);box-shadow:0 4px 12px rgba(107,62,38,.15)}
+.pay-card .pay-icon{font-size:1.8rem;display:block;margin-bottom:6px}
+.pay-card .pay-name{font-size:.78rem;font-weight:600;color:#444}
+.pay-card.selected .pay-name{color:var(--walnut)}
+.pay-form-area{display:none;animation:slideIn .3s ease;background:#f9f6f2;border-radius:12px;padding:20px;margin-bottom:15px;border-left:4px solid var(--accent)}
+.pay-form-area.active{display:block}
+.credit-card-visual{background:linear-gradient(135deg,#6b3e26,#d4a373);border-radius:16px;padding:20px 24px;color:#fff;margin-bottom:16px;position:relative;overflow:hidden;min-height:120px}
+.credit-card-visual::after{content:'';position:absolute;top:-20px;right:-20px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.08)}
+.credit-card-visual::before{content:'';position:absolute;bottom:-30px;left:60px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.05)}
+.card-number-display{font-size:1.3rem;letter-spacing:4px;font-weight:600;margin-bottom:12px}
+.card-bottom{display:flex;justify-content:space-between;font-size:.8rem;opacity:.85}
+.card-network{font-size:1.5rem;position:absolute;top:18px;right:24px}
+.qr-box{text-align:center;padding:10px 0}
+.qr-placeholder{width:130px;height:130px;margin:0 auto 12px;background:#fff;border:3px solid var(--walnut);border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.upi-divider{text-align:center;color:#aaa;margin:10px 0;font-size:.85rem;position:relative}
+.upi-divider::before,.upi-divider::after{content:'';position:absolute;top:50%;width:38%;height:1px;background:#ddd}
+.upi-divider::before{left:0}.upi-divider::after{right:0}
+.bank-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+.bank-option{border:2px solid #e0e0e0;border-radius:8px;padding:10px;display:flex;align-items:center;gap:8px;cursor:pointer;transition:all .2s;font-size:.85rem;font-weight:600}
+.bank-option:hover{border-color:var(--accent);background:#fff8f0}
+.bank-option.selected-bank{border-color:var(--walnut);background:#fff3e0}
+.wallet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.wallet-option{border:2px solid #e0e0e0;border-radius:10px;padding:12px 6px;text-align:center;cursor:pointer;transition:all .2s}
+.wallet-option:hover{border-color:var(--accent)}
+.wallet-option.selected-wallet{border-color:var(--walnut);background:#fff3e0}
+.wallet-icon{font-size:1.6rem;display:block;margin-bottom:4px}
+.wallet-name{font-size:.72rem;font-weight:600;color:#555}
+.cod-box{text-align:center;padding:10px 0}
+.cod-icon-big{font-size:3.5rem;margin-bottom:8px}
+.cod-badge{display:inline-block;background:#e8f5e9;color:#2e7d32;padding:5px 14px;border-radius:20px;font-size:.82rem;font-weight:700}
+.emi-options{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.emi-chip{border:2px solid #e0e0e0;border-radius:20px;padding:7px 14px;cursor:pointer;font-size:.82rem;font-weight:600;transition:all .2s}
+.emi-chip:hover{border-color:var(--accent)}
+.emi-chip.selected-emi{border-color:var(--walnut);background:#fff3e0;color:var(--walnut)}
+.emi-detail{background:#fff;border-radius:8px;padding:12px;font-size:.85rem;color:#555;border:1px solid #eee}
+.fb-form{width:100%;max-width:500px;background:#fff;padding:40px;border-radius:20px;box-shadow:0 10px 25px rgba(0,0,0,.1)}
+.btn{padding:12px 25px;border:none;cursor:pointer;font-weight:bold;border-radius:8px;transition:.3s}
+.btn-add{background:var(--accent);color:#fff;width:100%;margin-top:10px}
+.btn-pay{background:linear-gradient(135deg,var(--walnut),var(--accent));color:#fff;width:100%;margin-top:15px;font-size:1.1rem;letter-spacing:1px;border-radius:10px;padding:15px;box-shadow:0 4px 15px rgba(107,62,38,.3);transition:transform .2s,box-shadow .2s}
+.btn-pay:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(107,62,38,.4)}
+.btn-view{background:var(--accent);color:#fff;margin-top:10px}
+input,textarea,select{width:100%;padding:12px;margin:10px 0;border:1px solid #ddd;border-radius:8px;font-size:1rem;transition:border-color .2s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent)}
+.input-row{display:flex;gap:10px}.input-row input{flex:1}
+.secure-badge{text-align:center;font-size:.75rem;color:#888;margin-top:8px}
+.secure-badge span{color:var(--success)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">NUTRI NUTS</div>
+  <ul>
+    <li><a onclick="nav('home-page')">HOME</a></li>
+    <li><a onclick="nav('shop-page')">PRODUCTS</a></li>
+    <li><a onclick="nav('cart-page')">CART (<span id="cart-count">0</span>)</a></li>
+    <li><a onclick="nav('feedback-page')">FEEDBACK</a></li>
+  </ul>
+</nav>
+
+<div id="home-page" class="page active">
+  <h1>NUTRI NUTS</h1>
+  <p>PREMIUM QUALITY • NATURALLY SOURCED</p>
+  <div style="margin-top:20px"><button class="btn btn-add" style="width:200px" onclick="nav('shop-page')">Start Shopping →</button></div>
+</div>
+
+<div id="shop-page" class="page">
+  <h2 style="text-align:center;color:var(--accent)">Our 15 Signature Varieties</h2>
+  <div class="grid" id="product-grid"></div>
+</div>
+
+<div id="details-page" class="page">
+  <div class="details-wrapper">
+    <img id="det-img" class="details-img">
+    <div class="details-content">
+      <h2 id="det-title" style="color:var(--accent)"></h2>
+      <div id="det-benefits" style="margin:10px 0"></div>
+      <p id="det-desc" style="color:#666;margin-bottom:20px;line-height:1.5"></p>
+      <label><strong>Select Quantity:</strong></label>
+      <select id="weight-calc" onchange="updatePrice()">
+        <option value="0.1">100g</option><option value="0.25">250g</option><option value="0.5">500g</option>
+        <option value="1">1kg</option><option value="2">2kg</option><option value="3">3kg</option>
+        <option value="4">4kg</option><option value="5">5kg</option><option value="6">6kg</option>
+        <option value="7">7kg</option><option value="8">8kg</option><option value="9">9kg</option><option value="10">10kg</option>
+      </select>
+      <h3 id="display-price" style="margin:15px 0;color:var(--walnut)"></h3>
+      <button class="btn btn-add" onclick="addToCart()">Add to Cart</button>
+      <button class="btn" style="background:#ddd;width:100%;margin-top:10px" onclick="nav('shop-page')">Back to Gallery</button>
+    </div>
+  </div>
+</div>
+
+<div id="cart-page" class="page">
+  <div class="cart-container">
+    <h2 style="color:var(--accent);margin-bottom:15px">Your Shopping Cart</h2>
+    <div id="cart-list"></div>
+    <div id="cart-summary" style="display:none">
+      <div class="checkout-section">
+        <div class="shipping-info">
+          <h3 style="margin-bottom:10px;color:var(--accent)">Shipping Details</h3>
+          <input type="text" id="cust-name" placeholder="Full Name">
+          <textarea id="cust-address" rows="3" placeholder="Full Delivery Address (Street, House No, Pincode)"></textarea>
+        </div>
+        <h3 id="grand-total" style="margin-bottom:15px;color:var(--walnut);font-size:1.3rem">Total: ₹0</h3>
+
+        <span class="payment-label">💳 Choose Payment Method</span>
+        <div class="payment-methods-grid">
+          <div class="pay-card selected" onclick="selectPay('card')" id="pm-card"><span class="pay-icon">💳</span><span class="pay-name">Card</span></div>
+          <div class="pay-card" onclick="selectPay('upi')" id="pm-upi"><span class="pay-icon">📱</span><span class="pay-name">UPI</span></div>
+          <div class="pay-card" onclick="selectPay('netbanking')" id="pm-netbanking"><span class="pay-icon">🏦</span><span class="pay-name">Net Banking</span></div>
+          <div class="pay-card" onclick="selectPay('wallet')" id="pm-wallet"><span class="pay-icon">👛</span><span class="pay-name">Wallet</span></div>
+          <div class="pay-card" onclick="selectPay('emi')" id="pm-emi"><span class="pay-icon">📅</span><span class="pay-name">EMI</span></div>
+          <div class="pay-card" onclick="selectPay('cod')" id="pm-cod"><span class="pay-icon">🚚</span><span class="pay-name">Cash on Delivery</span></div>
+        </div>
+
+        <div class="pay-form-area active" id="form-card">
+          <div class="credit-card-visual">
+            <div class="card-network" id="card-network-icon">💳</div>
+            <div class="card-number-display" id="card-display-num">•••• •••• •••• ••••</div>
+            <div class="card-bottom">
+              <div><div style="font-size:.65rem;opacity:.7">CARD HOLDER</div><div id="card-display-name">YOUR NAME</div></div>
+              <div><div style="font-size:.65rem;opacity:.7">EXPIRES</div><div id="card-display-exp">MM/YY</div></div>
+            </div>
+          </div>
+          <input type="text" id="card-number" placeholder="Card Number (16 digits)" maxlength="19" oninput="formatCard(this)">
+          <input type="text" id="card-name" placeholder="Name on Card" oninput="document.getElementById('card-display-name').textContent=this.value.toUpperCase()||'YOUR NAME'">
+          <div class="input-row">
+            <input type="text" id="card-exp" placeholder="MM/YY" maxlength="5" oninput="formatExp(this)">
+            <input type="password" id="card-cvv" placeholder="CVV" maxlength="3">
+          </div>
+        </div>
+
+        <div class="pay-form-area" id="form-upi">
+          <div class="qr-box">
+            <div class="qr-placeholder"><canvas id="qr-canvas" width="120" height="120"></canvas></div>
+            <p style="font-size:.8rem;color:#888;margin-bottom:8px">Scan with any UPI app</p>
+            <div style="display:flex;gap:8px;justify-content:center;margin-bottom:12px">
+              <span style="font-size:1.5rem" title="GPay">🟢</span>
+              <span style="font-size:1.5rem" title="PhonePe">💜</span>
+              <span style="font-size:1.5rem" title="Paytm">💙</span>
+              <span style="font-size:1.5rem" title="BHIM">🔵</span>
+            </div>
+          </div>
+          <div class="upi-divider">or enter UPI ID</div>
+          <input type="text" id="upi-id" placeholder="yourname@upi (e.g. john@okaxis)" style="margin-top:10px">
+        </div>
+
+        <div class="pay-form-area" id="form-netbanking">
+          <p style="font-size:.85rem;color:#666;margin-bottom:12px">Select your bank:</p>
+          <div class="bank-grid">
+            <div class="bank-option" onclick="selectBank(this)">🔵 SBI</div>
+            <div class="bank-option" onclick="selectBank(this)">🔴 HDFC Bank</div>
+            <div class="bank-option" onclick="selectBank(this)">🟠 ICICI Bank</div>
+            <div class="bank-option" onclick="selectBank(this)">🟤 Axis Bank</div>
+            <div class="bank-option" onclick="selectBank(this)">🟢 Kotak Bank</div>
+            <div class="bank-option" onclick="selectBank(this)">🟡 Punjab National</div>
+          </div>
+          <input type="text" id="nb-userid" placeholder="User ID / Customer ID">
+          <input type="password" id="nb-password" placeholder="Net Banking Password">
+        </div>
+
+        <div class="pay-form-area" id="form-wallet">
+          <p style="font-size:.85rem;color:#666;margin-bottom:12px">Select your wallet:</p>
+          <div class="wallet-grid">
+            <div class="wallet-option" onclick="selectWallet(this)"><span class="wallet-icon">💙</span><span class="wallet-name">Paytm</span></div>
+            <div class="wallet-option" onclick="selectWallet(this)"><span class="wallet-icon">🟢</span><span class="wallet-name">Amazon Pay</span></div>
+            <div class="wallet-option" onclick="selectWallet(this)"><span class="wallet-icon">🔵</span><span class="wallet-name">MobiKwik</span></div>
+            <div class="wallet-option" onclick="selectWallet(this)"><span class="wallet-icon">🟠</span><span class="wallet-name">Freecharge</span></div>
+            <div class="wallet-option" onclick="selectWallet(this)"><span class="wallet-icon">🟣</span><span class="wallet-name">JioMoney</span></div>
+            <div class="wallet-option" onclick="selectWallet(this)"><span class="wallet-icon">🔴</span><span class="wallet-name">Ola Money</span></div>
+          </div>
+          <input type="tel" id="wallet-mobile" placeholder="Registered Mobile Number">
+        </div>
+
+        <div class="pay-form-area" id="form-emi">
+          <p style="font-size:.85rem;color:#666;margin-bottom:10px">Select EMI tenure:</p>
+          <div class="emi-options" id="emi-options"></div>
+          <div class="emi-detail" id="emi-detail">Select a plan to see monthly breakdown</div>
+          <input type="text" id="emi-card-num" placeholder="Card Number for EMI" maxlength="19" oninput="formatCardEmi(this)" style="margin-top:12px">
+          <input type="text" id="emi-bank" placeholder="Issuing Bank (e.g. HDFC, ICICI)">
+        </div>
+
+        <div class="pay-form-area" id="form-cod">
+          <div class="cod-box">
+            <div class="cod-icon-big">📦</div>
+            <h3 style="color:var(--walnut);margin-bottom:8px">Cash on Delivery</h3>
+            <p style="font-size:.85rem;color:#666;margin-bottom:12px">Pay in cash when your nuts arrive. No extra charges.</p>
+            <span class="cod-badge">✓ No Advance Payment Required</span><br><br>
+            <span class="cod-badge" style="background:#fff8e1;color:#f57f17">⚡ Delivery in 2–5 Business Days</span>
+          </div>
+        </div>
+
+        <button class="btn btn-pay" onclick="processPayment()"><span id="pay-btn-text">🔒 Pay Securely Now</span></button>
+        <div class="secure-badge">🔒 <span>256-bit SSL Encrypted</span> · Trusted by 50,000+ customers</div>
+      </div>
+    </div>
+    <div id="empty-cart-msg" style="text-align:center;color:#888;padding:20px">Your cart is currently empty.</div>
+  </div>
+</div>
+
+<div id="feedback-page" class="page">
+  <div class="fb-form">
+    <h2 style="text-align:center;color:var(--accent)">Feedback Form</h2>
+    <input type="text" id="fb-name" placeholder="Full Name">
+    <textarea id="fb-msg" rows="4" placeholder="How was your experience with Nutri Nuts?"></textarea>
+    <button class="btn btn-add" onclick="submitFeedback()">Submit Review</button>
+    <p id="fb-status" style="text-align:center;margin-top:15px;color:var(--success);font-weight:bold"></p>
+  </div>
+</div>
+
+<script>
+const P=[
+  {id:0,name:"Almonds",price:1200,img:"https://images.unsplash.com/photo-1508061253366-f7da158b6d46?w=500",benefits:["Hair Health","Vitamin E","Strong Bones"],desc:"High in antioxidants and great for skin glowing and memory retention."},
+  {id:1,name:"Cashews",price:1000,img:"https://ruchasdryfruits.com/wp-content/uploads/2023/05/raw-cashews-nuts-bag-dark-background-scaled.jpg",benefits:["Eye Vision","Zinc","Heart Friendly"],desc:"Rich in fiber and heart-healthy fats, providing a creamy texture."},
+  {id:2,name:"Walnuts",price:1600,img:"https://cdn.pixabay.com/photo/2021/10/31/14/02/walnut-6757506_1280.jpg",benefits:["Brain Power","Omega-3","Vitamin B6"],desc:"The ultimate food for memory and brain function, shaped like the brain itself."},
+  {id:3,name:"Pistachios",price:1800,img:"https://www.bloomandveg.co.uk/wp-content/uploads/2020/05/Pistachios-920x920.png",benefits:["Gut Health","Vitamin B6","Weight Loss"],desc:"Excellent source of healthy bacteria for the gut and high in protein."},
+  {id:4,name:"Hazelnuts",price:2200,img:"https://cdn.pixabay.com/photo/2021/10/31/14/07/hazelnut-6757523_1280.jpg",benefits:["Skin Care","Vitamin E","Manganese"],desc:"Excellent for maintaining healthy blood pressure and skin elasticity."},
+  {id:5,name:"Dry Grapes",price:600,img:"https://dehydratedcookbook.com/wp-content/uploads/2023/06/dry-grapes-on-vine.jpg",benefits:["Digestion","Iron","Vitamin B"],desc:"Naturally sweet and high in fiber to aid digestion and boost iron levels."},
+  {id:6,name:"Macadamias",price:3200,img:"https://img.freepik.com/premium-photo/macadamia-nut-isolated-white-background_503750-2444.jpg?w=2000",benefits:["Heart Health","Vitamin B1","Fiber"],desc:"Buttery nuts that improve digestion and support long-term heart health."},
+  {id:7,name:"Pecans",price:2100,img:"https://eatmorebutter.com/wp-content/uploads/2023/09/how-to-roast-pecans-with-butter_906.png",benefits:["Immunity","Vitamin A","Zinc"],desc:"Rich in phytonutrients and minerals that boost the immune system."},
+  {id:8,name:"Pine Nuts",price:4800,img:"https://cdn.mos.cms.futurecdn.net/7KwrSUKGdGMpaqMk9huwVU-1143-80.jpg",benefits:["Energy","Iron","Vitamin K"],desc:"Boasts energy levels and helps suppress appetite naturally."},
+  {id:9,name:"Peanuts",price:250,img:"https://static.vecteezy.com/system/resources/previews/010/122/510/large_2x/raw-peanuts-isolated-on-white-background-free-photo.jpg",benefits:["Muscle Growth","Biotin","Protein"],desc:"Budget-friendly high protein content for fitness and muscle repair."},
+  {id:10,name:"Apricot Kernels",price:1400,img:"https://thumbs.dreamstime.com/b/shelled-apricot-kernels-close-up-shot-selective-focus-some-as-detailed-183924816.jpg",benefits:["Respiration","Vitamin B17","Iron"],desc:"Used traditionally for respiratory health and blood enrichment."},
+  {id:11,name:"Chestnuts",price:900,img:"https://cdn.pixabay.com/photo/2023/10/10/12/21/chestnut-8306319_1280.png",benefits:["Digestion","Vitamin C","Potassium"],desc:"Unique low-fat nut high in Vitamin C and complex carbohydrates."},
+  {id:12,name:"Tiger Nuts",price:1200,img:"https://img.freepik.com/premium-photo/tiger-nuts-with-white-background-high-quality-ultra_889056-9781.jpg?w=2000",benefits:["Diabetes Care","Vitamin C","Magnesium"],desc:"High fiber content helps regulate blood sugar and digestion."},
+  {id:13,name:"Cola Nuts",price:1500,img:"https://m.media-amazon.com/images/I/71h6I8xHiRL._SL1500_.jpg",benefits:["Alertness","Caffeine","Metabolism"],desc:"Natural stimulant that improves focus and boosts metabolic rate."},
+  {id:14,name:"Sunflower Seeds",price:450,img:"https://www.tastingtable.com/img/gallery/most-of-the-worlds-sunflower-seeds-come-from-these-2-countries/l-intro-1667318256.jpg",benefits:["Anti-aging","Vitamin E","Selenium"],desc:"Promotes youthful skin and healthy hair through natural oils."}
+];
+
+let cart=[],cur=null,selPay='card',selBank=null,selWallet=null,selEmi=null;
+
+const $=id=>document.getElementById(id);
+
+function nav(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0)}
+
+const grid=$('product-grid');
+P.forEach(p=>grid.innerHTML+=`<div class="card"><img src="${p.img}"><h3>${p.name}</h3><p>₹${p.price}/kg</p><button class="btn btn-view" onclick="viewProduct(${p.id})">View Benefits</button></div>`);
+
+function viewProduct(id){
+  cur=P[id];
+  $('det-title').innerText=cur.name;$('det-desc').innerText=cur.desc;$('det-img').src=cur.img;
+  $('det-benefits').innerHTML=cur.benefits.map(b=>`<span class="benefit-tag">${b}</span>`).join('');
+  updatePrice();nav('details-page');
+}
+
+function updatePrice(){$('display-price').innerText=`Total: ₹${Math.round(cur.price*parseFloat($('weight-calc').value))}`}
+
+function addToCart(){
+  const w=parseFloat($('weight-calc').value),wl=$('weight-calc').options[$('weight-calc').selectedIndex].text;
+  cart.push({id:Date.now(),name:cur.name,qty:wl,price:Math.round(cur.price*w)});
+  syncCart();alert(cur.name+" added to cart!");
+}
+
+function remove(id){cart=cart.filter(c=>c.id!==id);syncCart()}
+
+function syncCart(){
+  let total=0,html='';
+  cart.forEach(c=>{html+=`<div class="cart-item"><div><strong>${c.name}</strong> <small>(${c.qty})</small><br>₹${c.price}</div><button class="remove-btn" onclick="remove(${c.id})">✕ Remove</button></div>`;total+=c.price});
+  $('cart-list').innerHTML=html;$('grand-total').innerText='Grand Total: ₹'+total;$('cart-count').innerText=cart.length;
+  updateEmiOptions(total);
+  $('cart-summary').style.display=cart.length?'block':'none';
+  $('empty-cart-msg').style.display=cart.length?'none':'block';
+}
+
+function selectPay(m){
+  selPay=m;
+  document.querySelectorAll('.pay-card').forEach(c=>c.classList.remove('selected'));$('pm-'+m).classList.add('selected');
+  document.querySelectorAll('.pay-form-area').forEach(f=>f.classList.remove('active'));$('form-'+m).classList.add('active');
+  const L={card:'🔒 Pay with Card',upi:'📱 Pay via UPI',netbanking:'🏦 Pay via Net Banking',wallet:'👛 Pay via Wallet',emi:'📅 Continue with EMI',cod:'📦 Place COD Order'};
+  $('pay-btn-text').textContent=L[m]||'🔒 Pay Securely Now';
+  if(m==='upi')drawQR();
+}
+
+function formatCard(inp){
+  let v=inp.value.replace(/\D/g,'').substring(0,16);v=v.match(/.{1,4}/g)?.join(' ')||v;inp.value=v;
+  $('card-display-num').textContent=(v||'•••• •••• •••• ••••').padEnd(19,'•').replace(/\d(?=.{5,})/g,'•');
+  const r=inp.value.replace(/\s/g,'');
+  $('card-network-icon').textContent=/^4/.test(r)?'🔵':/^5[1-5]/.test(r)?'🔴':/^6/.test(r)?'🟠':/^3[47]/.test(r)?'🟢':'💳';
+}
+
+function formatExp(inp){let v=inp.value.replace(/\D/g,'').substring(0,4);if(v.length>=2)v=v.substring(0,2)+'/'+v.substring(2);inp.value=v;$('card-display-exp').textContent=v||'MM/YY'}
+function formatCardEmi(inp){let v=inp.value.replace(/\D/g,'').substring(0,16);inp.value=v.match(/.{1,4}/g)?.join(' ')||v}
+function selectBank(el){document.querySelectorAll('.bank-option').forEach(b=>b.classList.remove('selected-bank'));el.classList.add('selected-bank');selBank=el.textContent.trim()}
+function selectWallet(el){document.querySelectorAll('.wallet-option').forEach(w=>w.classList.remove('selected-wallet'));el.classList.add('selected-wallet');selWallet=el.querySelector('.wallet-name').textContent}
+
+function updateEmiOptions(total){
+  const rate=0.013;$('emi-options').innerHTML='';
+  [3,6,9,12,18,24].forEach(months=>{
+    const emi=Math.round(total*rate*Math.pow(1+rate,months)/(Math.pow(1+rate,months)-1));
+    const chip=document.createElement('div');chip.className='emi-chip';chip.textContent=`${months} months`;
+    chip.onclick=()=>{document.querySelectorAll('.emi-chip').forEach(c=>c.classList.remove('selected-emi'));chip.classList.add('selected-emi');selEmi={months,emi};$('emi-detail').innerHTML=`<strong>₹${emi}</strong>/month × ${months} months = <strong>₹${emi*months}</strong> <span style="color:#888">(incl. interest)</span>`};
+    $('emi-options').appendChild(chip);
+  });
+}
+
+function drawQR(){
+  const canvas=$('qr-canvas');if(!canvas)return;
+  const ctx=canvas.getContext('2d'),sz=120,cs=8,cells=sz/cs;
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,sz,sz);
+  function sr(n){return((n*1664525+1013904223)&0xffffffff)>0}
+  for(let r=0;r<cells;r++)for(let c=0;c<cells;c++){
+    const inF=(r<4&&c<4)||(r<4&&c>=cells-4)||(r>=cells-4&&c<4);
+    if(inF){const eR=r===0||r===3||(r>=cells-4&&(r===cells-4||r===cells-1)),eC=c===0||c===3||c===cells-4||c===cells-1;ctx.fillStyle=((r===1||r===2)&&(c===1||c===2))||eR||eC?'#6b3e26':'#fff';ctx.fillRect(c*cs,r*cs,cs,cs)}
+    else if(sr(r*cells+c+42)){ctx.fillStyle='#6b3e26';ctx.fillRect(c*cs+1,r*cs+1,cs-2,cs-2)}
+  }
+  ctx.fillStyle='#fff';ctx.fillRect(44,44,32,32);ctx.fillStyle='#d4a373';ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.fillText('NN',60,64);
+}
+
+function processPayment(){
+  const name=$('cust-name').value.trim(),addr=$('cust-address').value.trim();
+  if(!name||!addr){alert("Please fill in your Name and Address to continue!");return}
+  const total=$('grand-total').innerText;let msg='';
+  if(selPay==='card'){const num=$('card-number').value,exp=$('card-exp').value;if(!num||num.replace(/\s/g,'').length<16||!exp){alert("Please enter valid card details.");return}msg=`Order Confirmed! 🎉\n\nCard ending in ${num.slice(-4)}\nDeliver to: ${name}\nAddress: ${addr}\n\n${total} charged successfully.`}
+  else if(selPay==='upi'){const u=$('upi-id').value.trim();if(!u||!u.includes('@')){alert("Please enter a valid UPI ID.");return}msg=`Order Confirmed! 🎉\n\nUPI: ${u}\nDeliver to: ${name}\nAddress: ${addr}\n\n${total} deducted.`}
+  else if(selPay==='netbanking'){if(!selBank){alert("Please select a bank.");return}if(!$('nb-userid').value.trim()){alert("Please enter your User ID.");return}msg=`Order Confirmed! 🎉\n\nBank: ${selBank}\nDeliver to: ${name}\nAddress: ${addr}\n\n${total} transferred.`}
+  else if(selPay==='wallet'){if(!selWallet){alert("Please select a wallet.");return}const m=$('wallet-mobile').value.trim();if(!m||m.length<10){alert("Please enter a valid mobile number.");return}msg=`Order Confirmed! 🎉\n\nWallet: ${selWallet}\nDeliver to: ${name}\nAddress: ${addr}\n\n${total} deducted.`}
+  else if(selPay==='emi'){if(!selEmi){alert("Please select an EMI tenure.");return}if($('emi-card-num').value.replace(/\s/g,'').length<16){alert("Please enter a valid card number.");return}msg=`Order Confirmed! 🎉\n\nEMI: ₹${selEmi.emi}/month × ${selEmi.months} months\nDeliver to: ${name}\nAddress: ${addr}`}
+  else if(selPay==='cod'){msg=`Order Confirmed! 🎉\n\n📦 Cash on Delivery\nDeliver to: ${name}\nAddress: ${addr}\n\n${total} payable on delivery.`}
+  alert(msg);$('cust-name').value='';$('cust-address').value='';cart=[];syncCart();nav('home-page');
+}
+
+function submitFeedback(){
+  const n=$('fb-name').value;if(!n)return alert("Please enter your name");
+  $('fb-status').innerText="Thank you, "+n+"! Your review helps us grow.";
+  $('fb-name').value='';$('fb-msg').value='';
+}
+
+selectPay('card');
+</script>
+</body>
+</html>
